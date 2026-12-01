@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaagaz Saathi</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>📄 Kaagaz Saathi</h1><p>Understand your papers. Know what to do. In your own language.</p>
+<select id="lang" aria-label="Language"></select></header>
+<nav id="nav" aria-label="Main"></nav>
+<div id="banner"></div>
+<main>
+<section id="home"><h2 id="t_home">Home</h2>
+<button class="big" onclick="go('read')">📷 Read a paper</button><button class="big" onclick="go('talk')">🎤 Talk to Saathi</button>
+<button class="big" onclick="go('scam')">🛡️ Check a message for scam</button><button class="big" onclick="go('tasks')">✅ My tasks</button>
+<div id="stats" class="card"></div></section>
+<section id="read" hidden><h2>Read a document</h2>
+<label class="card"><input type="checkbox" id="consent"> I allow sending this text to the configured AI service (otherwise everything stays on this computer).</label>
+<label><input type="checkbox" id="save"> Save this document in My Documents</label>
+<input type="file" id="file" accept="image/*,.pdf,.txt" capture="environment" aria-label="Choose file or take photo">
+<button onclick="upload()">Read this file</button>
+<textarea id="paste" rows="4" placeholder="...or paste message/letter text here"></textarea><button onclick="pasteAnalyze()">Explain pasted text</button>
+<div id="progress"></div><div id="result"></div></section>
+<section id="talk" hidden><h2>Talk to Saathi</h2><p id="ctx" class="muted"></p>
+<div id="log" aria-live="polite"></div>
+<div class="row"><input id="q" placeholder="Type or press the microphone" aria-label="Your question"><button onclick="ask()">Send</button><button id="mic" onclick="listen()">🎤 Speak</button></div>
+<div class="row"><button onclick="quick('What does this mean?')">What does this mean?</button><button onclick="quick('What should I do?')">What should I do?</button>
+<button onclick="quick('What happens if I ignore this?')">If I ignore it?</button><button onclick="quick('Tell me only the important part')">Important only</button>
+<button onclick="quick('I do not understand, explain again')">I don't understand</button></div>
+<div class="row"><button onclick="repeat()">🔁 Repeat</button><button onclick="speechSynthesis.cancel()">⏹ Stop</button><button onclick="clearChat()">Clear</button>
+<label>Speed <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.9"></label></div><p id="voicenote" class="muted"></p></section>
+<section id="scam" hidden><h2>Scam check</h2><textarea id="smsg" rows="5" placeholder="Paste the suspicious message here"></textarea>
+<button onclick="scamCheck()">Check message</button><div id="sres"></div></section>
+<section id="docs" hidden><h2>My documents</h2><input id="dsearch" placeholder="Search" oninput="loadDocs()"><div id="dlist"></div></section>
+<section id="tasks" hidden><h2>Action plan</h2><div class="row"><input id="newtask" placeholder="Add a task"><button onclick="addTask()">Add</button><button onclick="readTasks()">🔊 Read pending</button></div><div id="tlist"></div></section>
+<section id="rem" hidden><h2>Reminders</h2><div class="row"><input id="rt" placeholder="Reminder"><input type="datetime-local" id="rd"><select id="rp"><option>medium</option><option>high</option><option>low</option></select><button onclick="addRem()">Add</button></div>
+<p class="muted">Reminders alert you only while this page is open in the browser. Please also set a phone alarm for important dates.</p><div id="rlist"></div></section>
+<section id="settings" hidden><h2>Settings &amp; privacy</h2>
+<label><input type="checkbox" id="big" onchange="pref()"> Large text</label><label><input type="checkbox" id="contrast" onchange="pref()"> High contrast</label>
+<label>Style <select id="style"><option>Friendly</option><option>Calm and direct</option><option>Very short answers</option></select></label>
+<div class="card"><b>Privacy:</b> files are processed on this computer. Text is sent to an AI service only if you tick the consent box and an API key is set. Nothing is submitted, paid or messaged automatically.</div>
+<button class="danger" onclick="wipe()">Delete ALL my data</button></section>
+</main><div id="toast" role="status"></div><script src="/static/app.js"></script></body></html>

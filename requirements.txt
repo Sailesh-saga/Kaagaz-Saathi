@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+pypdf
+pillow
+pytesseract
+httpx
+pytest

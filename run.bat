@@ -1,0 +1,7 @@
+@echo off
+if not exist .venv ( python -m venv .venv )
+call .venv\Scripts\activate
+pip install -r requirements.txt
+if not exist .env copy .env.example .env
+start http://127.0.0.1:8000
+python -m uvicorn app.main:app --port 8000
